@@ -47,3 +47,6 @@ desktop.ini
 *.db
 *.db-shm
 *.db-wal
+
+## ── Local tooling ───────────────────────────────────────────────────────────
+.claude/
