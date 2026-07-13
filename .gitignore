@@ -42,3 +42,8 @@ desktop.ini
 ## ── IDE ──────────────────────────────────────────────────────────────────────
 .idea/
 *.swp
+
+## ── SQLite database files (generated at runtime) ─────────────────────────────
+*.db
+*.db-shm
+*.db-wal

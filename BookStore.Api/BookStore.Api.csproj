@@ -12,8 +12,8 @@
     <!-- EF Core runtime + LINQ provider abstractions -->
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
 
-    <!-- SQL Server + LocalDB driver for EF Core -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.9" />
+    <!-- SQLite driver for EF Core: single-file, cross-platform, zero-setup -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.9" />
 
     <!-- EF Core CLI tools: enables Add-Migration / Update-Database -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.9">

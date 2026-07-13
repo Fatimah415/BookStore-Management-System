@@ -16,12 +16,12 @@ namespace BookStore.Api.Migrations
                 name: "Books",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Title = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
-                    Author = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    Genre = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    Price = table.Column<decimal>(type: "decimal(10,2)", nullable: false)
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Title = table.Column<string>(type: "TEXT", maxLength: 150, nullable: false),
+                    Author = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    Genre = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
+                    Price = table.Column<string>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -33,9 +33,9 @@ namespace BookStore.Api.Migrations
                 columns: new[] { "Id", "Author", "Genre", "Price", "Title" },
                 values: new object[,]
                 {
-                    { 1, "Robert C. Martin", "Software Engineering", 35.99m, "Clean Code" },
-                    { 2, "David Thomas & Andrew Hunt", "Software Engineering", 49.95m, "The Pragmatic Programmer" },
-                    { 3, "Gang of Four", "Software Architecture", 54.99m, "Design Patterns" }
+                    { 1, "Robert C. Martin", "Software Engineering", "35.99", "Clean Code" },
+                    { 2, "David Thomas & Andrew Hunt", "Software Engineering", "49.95", "The Pragmatic Programmer" },
+                    { 3, "Gang of Four", "Software Architecture", "54.99", "Design Patterns" }
                 });
         }
 

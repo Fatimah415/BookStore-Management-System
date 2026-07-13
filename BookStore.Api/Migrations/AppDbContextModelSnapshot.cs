@@ -2,7 +2,6 @@
 using BookStore.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -15,37 +14,32 @@ namespace BookStore.Api.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.9")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
-
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
 
             modelBuilder.Entity("BookStore.Api.Models.Book", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Author")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Genre")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("TEXT");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(10,2)");
+                    b.Property<string>("Price")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -57,7 +51,7 @@ namespace BookStore.Api.Migrations
                             Id = 1,
                             Author = "Robert C. Martin",
                             Genre = "Software Engineering",
-                            Price = 35.99m,
+                            Price = "35.99",
                             Title = "Clean Code"
                         },
                         new
@@ -65,7 +59,7 @@ namespace BookStore.Api.Migrations
                             Id = 2,
                             Author = "David Thomas & Andrew Hunt",
                             Genre = "Software Engineering",
-                            Price = 49.95m,
+                            Price = "49.95",
                             Title = "The Pragmatic Programmer"
                         },
                         new
@@ -73,7 +67,7 @@ namespace BookStore.Api.Migrations
                             Id = 3,
                             Author = "Gang of Four",
                             Genre = "Software Architecture",
-                            Price = 54.99m,
+                            Price = "54.99",
                             Title = "Design Patterns"
                         });
                 });
