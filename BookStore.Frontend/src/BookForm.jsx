@@ -25,15 +25,37 @@ export default function BookForm({ initialBook, onSubmit, onCancel, submitting }
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
+  // These patterns mirror the API's [RegularExpression] rules exactly, so the
+  // UI rejects the same input the server would — the user finds out instantly
+  // instead of after a failed round-trip.
+  const AUTHOR_PATTERN = /^[A-Za-z .,'&-]+$/; // letters + name punctuation, no digits
+  const GENRE_PATTERN = /^[A-Za-z /-]+$/;      // letters, spaces, - and /, no digits
+
   function handleSubmit(e) {
     e.preventDefault();
 
-    // Light client-side validation to match the API's rules and give the user
-    // instant feedback before a round-trip.
-    if (!form.title.trim() || !form.author.trim() || !form.genre.trim()) {
+    const title = form.title.trim();
+    const author = form.author.trim();
+    const genre = form.genre.trim();
+
+    // 1. Presence: none of the text fields may be blank.
+    if (!title || !author || !genre) {
       setError("Title, Author, and Genre are required.");
       return;
     }
+
+    // 2. Content: author and genre must not contain numbers or odd symbols.
+    //    (Title is intentionally allowed to contain digits — e.g. "1984".)
+    if (!AUTHOR_PATTERN.test(author)) {
+      setError("Author may only contain letters and the characters . , ' & - (no numbers).");
+      return;
+    }
+    if (!GENRE_PATTERN.test(genre)) {
+      setError("Genre may only contain letters, spaces, - and / (no numbers).");
+      return;
+    }
+
+    // 3. Price must be a real number greater than 0.
     const price = Number(form.price);
     if (Number.isNaN(price) || price <= 0) {
       setError("Price must be a number greater than 0.");
@@ -41,7 +63,7 @@ export default function BookForm({ initialBook, onSubmit, onCancel, submitting }
     }
 
     setError("");
-    onSubmit({ ...form, price });
+    onSubmit({ title, author, genre, price });
   }
 
   return (

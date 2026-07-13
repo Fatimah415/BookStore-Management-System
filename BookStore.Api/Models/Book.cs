@@ -13,10 +13,18 @@ public class Book
 
     [Required]
     [MaxLength(100)]
+    // An author is a person's name: letters plus the punctuation real names use
+    // (spaces, ".", ",", "'", "-", and "&" for co-authors). No digits allowed.
+    [RegularExpression(@"^[A-Za-z .,'&-]+$",
+        ErrorMessage = "Author may only contain letters and the characters . , ' & - (no numbers).")]
     public string Author { get; set; } = string.Empty;
 
     [Required]
     [MaxLength(50)]
+    // A genre is a category name: letters, spaces, "-" and "/" (e.g. "Sci-Fi",
+    // "Non-Fiction", "Fantasy/Adventure"). No digits allowed.
+    [RegularExpression(@"^[A-Za-z /-]+$",
+        ErrorMessage = "Genre may only contain letters, spaces, - and / (no numbers).")]
     public string Genre { get; set; } = string.Empty;
 
     [Required]
