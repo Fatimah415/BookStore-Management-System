@@ -71,8 +71,8 @@ Every generated piece was reviewed, tested end-to-end (all CRUD operations run t
 
 ## Loom Videos
 
-- **Technical Walkthrough:** https://www.loom.com/share/dac724fc0a3a4fc48cd02a088680b788
-- **Non-Technical Demo:** https://www.loom.com/share/32d616b4d2e84b7cba7bd3433de0ad45
+- **Technical Walkthrough:** https://www.loom.com/share/338ae13538cd44ddb459709398724f73
+- **Non-Technical Demo:** https://www.loom.com/share/4ab7c96d7cef4628882b16831e73086d
 
 ---
 
