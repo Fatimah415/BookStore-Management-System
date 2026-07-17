@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet add *)",
+      "Bash(dotnet build *)",
+      "Bash(sqlcmd -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -b -Q \"IF DB_ID\\('EventBoardDb'\\) IS NOT NULL BEGIN ALTER DATABASE [EventBoardDb] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [EventBoardDb]; END;\")",
+      "Bash(sqlcmd -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -h -1 -W -Q \"SET NOCOUNT ON; SELECT name FROM sys.databases WHERE name NOT IN \\('master','tempdb','model','msdb'\\);\")",
+      "Bash(dotnet ef *)",
+      "Bash(grep -v '^$')",
+      "Bash(sqlcmd -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d EventBoardDb -h -1 -W -Q \"SET NOCOUNT ON; SELECT t.TABLE_NAME + '  \\(rows: ' + CAST\\(p.rows AS varchar\\) + '\\)' FROM INFORMATION_SCHEMA.TABLES t JOIN sys.partitions p ON p.object_id=OBJECT_ID\\(t.TABLE_NAME\\) AND p.index_id IN \\(0,1\\) WHERE t.TABLE_TYPE='BASE TABLE';\")",
+      "Bash(sqllocaldb info *)",
+      "Bash(sqllocaldb start *)",
+      "Bash(sqlcmd -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d EventBoardDb -h -1 -W -Q \"SET NOCOUNT ON; SELECT COUNT\\(*\\) AS UserCount FROM Users; SELECT COUNT\\(*\\) AS EventCount FROM Events;\")",
+      "Bash(sqlcmd -S \"\\(localdb\\)\\\\MSSQLLocalDB\" -d EventBoardDb -h -1 -W -Q \"SET NOCOUNT ON; SELECT Id, Email, Role FROM Users WHERE Role='Admin';\")",
+      "Bash(taskkill //F //PID 5704)",
+      "Bash(taskkill //F //IM EventApi.exe)",
+      "Read(//tmp/**)",
+      "Bash(dotnet run *)",
+      "Bash(pkill -f \"EventApi\")"
+    ]
+  }
+}
