@@ -19,11 +19,12 @@ public class AppDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         // ── Fluent API configuration ─────────────────────────────────────────
-        // Decimal precision: DECIMAL(10,2) → supports up to 99,999,999.99
-        // DataAnnotations cannot configure precision/scale — Fluent API is required.
+        // SQLite has no native decimal type (it uses TEXT/NUMERIC affinity).
+        // Storing Price as a string keeps exact precision and lets EF Core
+        // round-trip the decimal without the "will be stored as TEXT" warning.
         modelBuilder.Entity<Book>()
             .Property(b => b.Price)
-            .HasColumnType("decimal(10,2)");
+            .HasConversion<string>();
 
         // ── Seed Data ────────────────────────────────────────────────────────
         // Explicit IDs are required for EF Core seed data so it can track

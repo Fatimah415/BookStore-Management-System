@@ -5,10 +5,22 @@ var builder = WebApplication.CreateBuilder(args);
 
 // ── Service Registration (DI Container) ──────────────────────────────────────
 
-// Register EF Core with SQL Server provider.
-// Reads "DefaultConnection" from appsettings.json via IConfiguration.
+// Register EF Core with the SQLite provider.
+// Reads "DefaultConnection" (a file path) from appsettings.json via IConfiguration.
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// ── CORS ─────────────────────────────────────────────────────────────────────
+// The React dev server (Vite) runs on a different origin (http://localhost:5173).
+// Browsers block cross-origin requests unless the API explicitly allows them.
+const string FrontendCors = "AllowFrontend";
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(FrontendCors, policy =>
+        policy.WithOrigins("http://localhost:5173")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
 
 // Register all controllers found in this assembly.
 builder.Services.AddControllers();
@@ -19,6 +31,15 @@ builder.Services.AddSwaggerGen();
 
 // ── Build the application ────────────────────────────────────────────────────
 var app = builder.Build();
+
+// ── Database initialization ──────────────────────────────────────────────────
+// Apply any pending migrations at startup so the SQLite file is created and
+// seeded automatically. The mentor only needs `dotnet run` — no EF CLI required.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
+}
 
 // ── Middleware Pipeline ──────────────────────────────────────────────────────
 
@@ -32,8 +53,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// Redirect all HTTP requests to HTTPS.
-app.UseHttpsRedirection();
+// Apply the CORS policy before the endpoints that need it.
+app.UseCors(FrontendCors);
 
 // Enable the ASP.NET Core authorization middleware.
 // Required even without [Authorize] attributes — ensures the pipeline is wired correctly.
