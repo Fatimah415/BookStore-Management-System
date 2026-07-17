@@ -72,15 +72,6 @@ Keep both running at the same time so the UI has data to talk to.
 
 Every generated piece was reviewed, tested end-to-end (all CRUD operations run through the UI), and adjusted where needed.
 
----
-
-## Loom Videos
-
-- **Technical Walkthrough Video:** [Link to be added]
-- **Non-Technical Demo Video:** [Link to be added]
-
----
-
 ## Project Structure
 
 ```
