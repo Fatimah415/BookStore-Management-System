@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { booksApi } from "./api";
-import BookForm from "./BookForm";
+import { booksApi } from "./api/api";
+import BookForm from "./components/BookForm";
 import "./App.css";
 
 export default function App() {

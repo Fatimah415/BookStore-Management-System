@@ -49,7 +49,12 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (**http://localhost:5173**). Keep the API running in the other terminal so the app has data to talk to.
+Open the URLs Vite and .NET print in your terminals:
+
+- **Frontend:** http://localhost:5173
+- **API / Swagger:** http://localhost:5080/swagger
+
+Keep both running at the same time so the UI has data to talk to.
 
 ---
 
@@ -87,8 +92,11 @@ BookStore-Management-System/
 │   └── Migrations/         # EF Core schema
 ├── BookStore.Frontend/     # React + Vite SPA
 │   └── src/
-│       ├── api.js          # fetch calls to the API
+│       ├── api/
+│       │   └── api.js      # fetch calls to the API
+│       ├── components/
+│       │   └── BookForm.jsx  # create/edit form
 │       ├── App.jsx         # main page (list, modal, wiring)
-│       └── BookForm.jsx    # create/edit form
+│       └── App.css         # styles
 └── README.md
 ```
